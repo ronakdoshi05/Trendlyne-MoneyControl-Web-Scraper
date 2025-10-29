@@ -1,0 +1,1380 @@
+{
+  "name": "Quarter Sheet Writer",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -176,
+        640
+      ],
+      "id": "f46b206e-8659-458e-912b-9b4c7a9846a4",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "url"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Q0": "={{ $json.Q0 }}",
+            "Q13": "={{ $json.Q13 }}"
+          },
+          "matchingColumns": [
+            "Q0"
+          ],
+          "schema": [
+            {
+              "id": "Q0",
+              "displayName": "Q0",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q1",
+              "displayName": "Q1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q2",
+              "displayName": "Q2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q3",
+              "displayName": "Q3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q4",
+              "displayName": "Q4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q5",
+              "displayName": "Q5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q6",
+              "displayName": "Q6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q7",
+              "displayName": "Q7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q8",
+              "displayName": "Q8",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q9",
+              "displayName": "Q9",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q10",
+              "displayName": "Q10",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q11",
+              "displayName": "Q11",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q12",
+              "displayName": "Q12",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q13",
+              "displayName": "Q13",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q14",
+              "displayName": "Q14",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q15",
+              "displayName": "Q15",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        560
+      ],
+      "id": "31ff1e18-eeb0-402c-8953-cd07e32dd3cd",
+      "name": "Store June Data",
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OnCNZNqWqItpulsa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.latestMonth }}",
+                    "rightValue": "Mar",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "00a40e3b-60a8-48c6-b627-5743e42ce845"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bce537d8-f47b-499a-881f-865d2f52e78f",
+                    "leftValue": "={{ $json.latestMonth }}",
+                    "rightValue": "Jun",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "3e3b7a89-fc4b-493d-8717-b94e4b1b3c60",
+                    "leftValue": "={{ $json.latestMonth }}",
+                    "rightValue": "Sep",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5ddd3fe3-ed99-4c81-8971-5d1cc21b6f49",
+                    "leftValue": "={{ $json.latestMonth }}",
+                    "rightValue": "Dec",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        208,
+        608
+      ],
+      "id": "7ad92d64-f70e-431a-ad17-915fca2f7a69",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "url"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Q13": "=",
+            "Q0": "={{ $json.Q0 }}",
+            "Q15": "={{ $json.Q13 }}"
+          },
+          "matchingColumns": [
+            "Q0"
+          ],
+          "schema": [
+            {
+              "id": "Q0",
+              "displayName": "Q0",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q1",
+              "displayName": "Q1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q2",
+              "displayName": "Q2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q3",
+              "displayName": "Q3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q4",
+              "displayName": "Q4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q5",
+              "displayName": "Q5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q6",
+              "displayName": "Q6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q7",
+              "displayName": "Q7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q8",
+              "displayName": "Q8",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q9",
+              "displayName": "Q9",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q10",
+              "displayName": "Q10",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q11",
+              "displayName": "Q11",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q12",
+              "displayName": "Q12",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q13",
+              "displayName": "Q13",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q14",
+              "displayName": "Q14",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q15",
+              "displayName": "Q15",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        912
+      ],
+      "id": "a8295bfc-2c9f-43e3-94c8-fd78e0f1db44",
+      "name": "Store December Data",
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OnCNZNqWqItpulsa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Q13": "={{ $json.zero }}",
+            "Q0": "={{ $json.Q0 }}",
+            "Q1": "={{ $json.Q2 }}",
+            "Q2": "={{ $json.Q3 }}",
+            "Q3": "={{ $json.Q4 }}",
+            "Q4": "={{ $json.Q5 }}",
+            "Q5": "={{ $json.Q6 }}",
+            "Q6": "={{ $json.Q7 }}",
+            "Q7": "={{ $json.Q8 }}",
+            "Q8": "={{ $json.Q9 }}",
+            "Q9": "={{ $json.Q10 }}",
+            "Q10": "={{ $json.Q11 }}",
+            "Q11": "={{ $json.Q12 }}",
+            "Q12": "={{ $json.Q13 }}",
+            "Q14": "={{ $json.zero }}",
+            "Q15": "={{ $json.zero }}"
+          },
+          "matchingColumns": [
+            "Q0"
+          ],
+          "schema": [
+            {
+              "id": "Q0",
+              "displayName": "Q0",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q1",
+              "displayName": "Q1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q2",
+              "displayName": "Q2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q3",
+              "displayName": "Q3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q4",
+              "displayName": "Q4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q5",
+              "displayName": "Q5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q6",
+              "displayName": "Q6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q7",
+              "displayName": "Q7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q8",
+              "displayName": "Q8",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q9",
+              "displayName": "Q9",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q10",
+              "displayName": "Q10",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q11",
+              "displayName": "Q11",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q12",
+              "displayName": "Q12",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q13",
+              "displayName": "Q13",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q14",
+              "displayName": "Q14",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q15",
+              "displayName": "Q15",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        400
+      ],
+      "id": "f3b04ce6-f049-4adb-8546-08d3cb16b174",
+      "name": "Store March Data",
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OnCNZNqWqItpulsa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.sheetLink }}",
+          "mode": "url"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Q0": "={{ $json.Q0 }}",
+            "Q14": "={{ $json.Q13 }}"
+          },
+          "matchingColumns": [
+            "Q0"
+          ],
+          "schema": [
+            {
+              "id": "Q0",
+              "displayName": "Q0",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q1",
+              "displayName": "Q1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q2",
+              "displayName": "Q2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q3",
+              "displayName": "Q3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q4",
+              "displayName": "Q4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q5",
+              "displayName": "Q5",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q6",
+              "displayName": "Q6",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q7",
+              "displayName": "Q7",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q8",
+              "displayName": "Q8",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q9",
+              "displayName": "Q9",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q10",
+              "displayName": "Q10",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q11",
+              "displayName": "Q11",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q12",
+              "displayName": "Q12",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q13",
+              "displayName": "Q13",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Q14",
+              "displayName": "Q14",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Q15",
+              "displayName": "Q15",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        688,
+        736
+      ],
+      "id": "35a9d0f6-c4a5-4c60-8a2e-bdfa477fbf6a",
+      "name": "Store September Data",
+      "retryOnFail": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OnCNZNqWqItpulsa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        400
+      ],
+      "id": "71837069-7f59-4063-9f21-5c4826253909",
+      "name": "March Wait",
+      "webhookId": "089a32a3-2dfa-42eb-b0bb-266e9f7266b7"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        736
+      ],
+      "id": "6f9072e3-b976-43ba-b519-76c2fedd73ee",
+      "name": "September Wait",
+      "webhookId": "3e2c625f-c702-4481-80a6-8ee868ebb599"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        560
+      ],
+      "id": "9c86cb7c-fb42-47ed-98cf-72d2b8426a12",
+      "name": "June Wait",
+      "webhookId": "d1cbe434-4e22-4a63-aa36-d54b56aecddf"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        912
+      ],
+      "id": "37d8ac75-a6ed-4514-b971-86977f32080d",
+      "name": "December Wait",
+      "webhookId": "6c7d3faf-82dd-4a7b-86bc-b3c4388c06f5"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "Q0": "Indicator",
+          "Q1": "Sep '22",
+          "Q2": "Dec '22",
+          "Q3": "Mar '23",
+          "Q4": "Jun '23",
+          "Q5": "Sep '23",
+          "Q6": "Dec '23",
+          "Q7": "Mar '24",
+          "Q8": "Jun '24",
+          "Q9": "Sep '24",
+          "Q10": "Dec '24",
+          "Q11": "Mar '25",
+          "Q12": "Jun '25",
+          "Q13": "Sep '25",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Total Revenue",
+          "Q1": "56,274",
+          "Q2": "58,749",
+          "Q3": "60,337",
+          "Q4": "60,778",
+          "Q5": "60,698",
+          "Q6": "61,445",
+          "Q7": "62,394",
+          "Q8": "63,575",
+          "Q9": "64,988",
+          "Q10": "65,216",
+          "Q11": "65,507",
+          "Q12": "65,097",
+          "Q13": "66,666",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Oper Rev",
+          "Q1": "55,309",
+          "Q2": "58,229",
+          "Q3": "59,162",
+          "Q4": "59,381",
+          "Q5": "59,692",
+          "Q6": "60,583",
+          "Q7": "61,237",
+          "Q8": "62,613",
+          "Q9": "64,259",
+          "Q10": "63,973",
+          "Q11": "64,479",
+          "Q12": "63,437",
+          "Q13": "65,799",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Other Income",
+          "Q1": "965",
+          "Q2": "520",
+          "Q3": "1,175",
+          "Q4": "1,397",
+          "Q5": "1,006",
+          "Q6": "862",
+          "Q7": "1,157",
+          "Q8": "962",
+          "Q9": "729",
+          "Q10": "1,243",
+          "Q11": "1,028",
+          "Q12": "1,660",
+          "Q13": "867",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Operating Expenses",
+          "Q1": "40,793",
+          "Q2": "42,676",
+          "Q3": "43,388",
+          "Q4": "44,383",
+          "Q5": "43,946",
+          "Q6": "44,195",
+          "Q7": "44,073",
+          "Q8": "45,951",
+          "Q9": "47,528",
+          "Q10": "46,939",
+          "Q11": "47,499",
+          "Q12": "46,562",
+          "Q13": "47,821",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Operating Profit",
+          "Q1": "14,516",
+          "Q2": "15,553",
+          "Q3": "15,774",
+          "Q4": "14,998",
+          "Q5": "15,746",
+          "Q6": "16,388",
+          "Q7": "17,164",
+          "Q8": "16,662",
+          "Q9": "16,731",
+          "Q10": "17,034",
+          "Q11": "16,980",
+          "Q12": "16,875",
+          "Q13": "17,978",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Operating Profit Margin %",
+          "Q1": "26.25%",
+          "Q2": "26.71%",
+          "Q3": "26.66%",
+          "Q4": "25.26%",
+          "Q5": "26.38%",
+          "Q6": "27.05%",
+          "Q7": "28.03%",
+          "Q8": "26.61%",
+          "Q9": "26.04%",
+          "Q10": "26.63%",
+          "Q11": "26.33%",
+          "Q12": "26.60%",
+          "Q13": "27.32%",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Depreciation",
+          "Q1": "1,237",
+          "Q2": "1,269",
+          "Q3": "1,286",
+          "Q4": "1,243",
+          "Q5": "1,263",
+          "Q6": "1,233",
+          "Q7": "1,246",
+          "Q8": "1,220",
+          "Q9": "1,266",
+          "Q10": "1,377",
+          "Q11": "1,379",
+          "Q12": "1,361",
+          "Q13": "1,413",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Interest",
+          "Q1": "148",
+          "Q2": "160",
+          "Q3": "272",
+          "Q4": "163",
+          "Q5": "159",
+          "Q6": "230",
+          "Q7": "226",
+          "Q8": "173",
+          "Q9": "162",
+          "Q10": "234",
+          "Q11": "227",
+          "Q12": "195",
+          "Q13": "229",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Profit Before Tax",
+          "Q1": "14,096",
+          "Q2": "14,644",
+          "Q3": "15,391",
+          "Q4": "14,989",
+          "Q5": "15,330",
+          "Q6": "14,829",
+          "Q7": "16,849",
+          "Q8": "16,231",
+          "Q9": "16,032",
+          "Q10": "16,666",
+          "Q11": "16,402",
+          "Q12": "16,979",
+          "Q13": "16,068",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Tax",
+          "Q1": "3,631",
+          "Q2": "3,761",
+          "Q3": "3,955",
+          "Q4": "3,869",
+          "Q5": "3,950",
+          "Q6": "3,732",
+          "Q7": "4,347",
+          "Q8": "4,126",
+          "Q9": "4,077",
+          "Q10": "4,222",
+          "Q11": "4,109",
+          "Q12": "4,160",
+          "Q13": "3,937",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Net Profit",
+          "Q1": "10,431",
+          "Q2": "10,846",
+          "Q3": "11,392",
+          "Q4": "11,074",
+          "Q5": "11,342",
+          "Q6": "11,058",
+          "Q7": "12,434",
+          "Q8": "12,040",
+          "Q9": "11,909",
+          "Q10": "12,380",
+          "Q11": "12,224",
+          "Q12": "12,760",
+          "Q13": "12,075",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Basic EPS",
+          "Q1": "28.8",
+          "Q2": "30",
+          "Q3": "31.5",
+          "Q4": "30.6",
+          "Q5": "31.4",
+          "Q6": "30.6",
+          "Q7": "34.4",
+          "Q8": "33.3",
+          "Q9": "32.9",
+          "Q10": "34.2",
+          "Q11": "33.8",
+          "Q12": "35.3",
+          "Q13": "33.4",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Net profit TTM",
+          "Q1": "39,604",
+          "Q2": "40,681",
+          "Q3": "42,147",
+          "Q4": "43,743",
+          "Q5": "44,654",
+          "Q6": "44,866",
+          "Q7": "45,908",
+          "Q8": "46,874",
+          "Q9": "47,441",
+          "Q10": "48,763",
+          "Q11": "48,553",
+          "Q12": "49,273",
+          "Q13": "49,439",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      },
+      {
+        "json": {
+          "Q0": "Basic EPS TTM",
+          "Q1": "108.2",
+          "Q2": "111.2",
+          "Q3": "115.2",
+          "Q4": "119.5",
+          "Q5": "122",
+          "Q6": "123.9",
+          "Q7": "126.8",
+          "Q8": "129.5",
+          "Q9": "131.1",
+          "Q10": "134.7",
+          "Q11": "134.1",
+          "Q12": "136.1",
+          "Q13": "136.6",
+          "latestMonth": "Sep",
+          "sheetLink": "https://docs.google.com/spreadsheets/d/1JcvH3DjYgrn3t_soCGgi3anAYZP4BbzKNciEgoGkbVk/edit?gid=1507938700#gid=1507938700",
+          "zero": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "March Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "June Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "September Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "December Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "March Wait": {
+      "main": [
+        [
+          {
+            "node": "Store March Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "September Wait": {
+      "main": [
+        [
+          {
+            "node": "Store September Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "June Wait": {
+      "main": [
+        [
+          {
+            "node": "Store June Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "December Wait": {
+      "main": [
+        [
+          {
+            "node": "Store December Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e1d0f6ad-c4b1-4c11-a3e4-cc2bc8c87ae5",
+  "meta": {
+    "instanceId": "ed04ac20ab46b16ae740f41f6bbaf757dd7fdcfdb0a085bc8d58cbe5beb93d0f"
+  },
+  "id": "CMkfGeJqX10fbqBK",
+  "tags": []
+}

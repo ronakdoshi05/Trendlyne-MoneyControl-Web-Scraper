@@ -1,0 +1,651 @@
+{
+  "name": "MoneyControl Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "1. Download node.js from https://nodejs.org/en/download\n\n2. In terminal check for node -v\nnpm -v\n\n3. Go to folder in which js is saved and then in that folder cmd check for\nnpm init -y\nnpm install puppeteer\nnpm install puppeteer fs path",
+        "height": 208,
+        "width": 512
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -128,
+        -256
+      ],
+      "typeVersion": 1,
+      "id": "88502fe6-3c92-4b4c-b3ff-85556def7d13",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "command": "cd C:\\Users\\acer\\Desktop\\Projects\\n8n Workflows\\Rajnish Singh && node moneycontrol_scraper.js"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "7ba54d39-14d7-4bcf-8aa2-fad26af8580d",
+      "name": "Moneycontrol Script"
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $json[\"stdout\"];\n// Extract only the JSON array part using regex\nconst match = output.match(/\\[[\\s\\S]*\\]/);\nif (!match) {\n  throw new Error(\"No JSON array found in stdout\");\n}\nconst data = JSON.parse(match[0]);\nreturn data.map(item => ({\n  json: item\n}));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        128,
+        -16
+      ],
+      "id": "4a52572b-47b1-46d1-89a4-76a78904bb3b",
+      "name": "Data Cleaning"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "940cc510-47cf-4fbd-ac6d-6d0e789b0567",
+              "leftValue": "={{ new Date($json[\"earnings_date\"]).getMonth() === 2 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        336,
+        -16
+      ],
+      "id": "2855c5c5-b8da-4b87-a35e-687c94a8acaf",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Aqb3gNN6ibV3tc32oh8JpcrraIYDt0b2MmbzZY2mwoQ",
+          "mode": "list",
+          "cachedResultName": "All n8n projects",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Aqb3gNN6ibV3tc32oh8JpcrraIYDt0b2MmbzZY2mwoQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1470517006,
+          "mode": "list",
+          "cachedResultName": "Rajnish Singh",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Aqb3gNN6ibV3tc32oh8JpcrraIYDt0b2MmbzZY2mwoQ/edit#gid=1470517006"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company Name": "={{ $json.company }}",
+            "Quarterly Earnings Date (MoneyControl)": "={{ $json.earnings_date }}",
+            "Annual Earnings Date (MoneyControl)": "={{ $json.earnings_date }}",
+            "Quarterly Scheduled Date": "={{ $json.scheduled_date }}",
+            "Annual Scheduled Date": "={{ $json.scheduled_date }}"
+          },
+          "matchingColumns": [
+            "Company Name"
+          ],
+          "schema": [
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Trendlyne URL",
+              "displayName": "Trendlyne URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quarterly Earnings Date (MoneyControl)",
+              "displayName": "Quarterly Earnings Date (MoneyControl)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quarterly Scheduled Date",
+              "displayName": "Quarterly Scheduled Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Quarter Saved",
+              "displayName": "Last Quarter Saved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Next Quarter To Find",
+              "displayName": "Next Quarter To Find",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quarterly Status",
+              "displayName": "Quarterly Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Remarks",
+              "displayName": "Remarks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quarterly Sheet Link",
+              "displayName": "Quarterly Sheet Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Annual Earnings Date (MoneyControl)",
+              "displayName": "Annual Earnings Date (MoneyControl)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Annual Scheduled Date",
+              "displayName": "Annual Scheduled Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last AnnualSaved",
+              "displayName": "Last AnnualSaved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Next Annual To Find",
+              "displayName": "Next Annual To Find",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Annual Status",
+              "displayName": "Annual Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Remarks",
+              "displayName": "Remarks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Annual Sheet Link",
+              "displayName": "Annual Sheet Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        -112
+      ],
+      "id": "4b5381b7-b89f-4955-9b3d-a4525fa11906",
+      "name": "Update Quarterly & Annual Schedule Dates",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OnCNZNqWqItpulsa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Aqb3gNN6ibV3tc32oh8JpcrraIYDt0b2MmbzZY2mwoQ",
+          "mode": "list",
+          "cachedResultName": "All n8n projects",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Aqb3gNN6ibV3tc32oh8JpcrraIYDt0b2MmbzZY2mwoQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1470517006,
+          "mode": "list",
+          "cachedResultName": "Rajnish Singh",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Aqb3gNN6ibV3tc32oh8JpcrraIYDt0b2MmbzZY2mwoQ/edit#gid=1470517006"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Company Name": "={{ $json.company }}",
+            "Quarterly Earnings Date (MoneyControl)": "={{ $json.earnings_date }}",
+            "Quarterly Scheduled Date": "={{ $json.scheduled_date }}"
+          },
+          "matchingColumns": [
+            "Company Name"
+          ],
+          "schema": [
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Trendlyne URL",
+              "displayName": "Trendlyne URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quarterly Earnings Date (MoneyControl)",
+              "displayName": "Quarterly Earnings Date (MoneyControl)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quarterly Scheduled Date",
+              "displayName": "Quarterly Scheduled Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last Quarter Saved",
+              "displayName": "Last Quarter Saved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Next Quarter To Find",
+              "displayName": "Next Quarter To Find",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Quarterly Status",
+              "displayName": "Quarterly Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Remarks",
+              "displayName": "Remarks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Quarterly Sheet Link",
+              "displayName": "Quarterly Sheet Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Annual Earnings Date (MoneyControl)",
+              "displayName": "Annual Earnings Date (MoneyControl)",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Annual Scheduled Date",
+              "displayName": "Annual Scheduled Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Last AnnualSaved",
+              "displayName": "Last AnnualSaved",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Next Annual To Find",
+              "displayName": "Next Annual To Find",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Annual Status",
+              "displayName": "Annual Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Remarks",
+              "displayName": "Remarks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Annual Sheet Link",
+              "displayName": "Annual Sheet Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        784,
+        96
+      ],
+      "id": "bb2c1228-539e-4d1e-9986-16f96228acf3",
+      "name": "Update Quarterly Schedule Date",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OnCNZNqWqItpulsa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        -112
+      ],
+      "id": "a68fe319-2f2a-4330-baf3-52f094c7b462",
+      "name": "Wait",
+      "webhookId": "c0979bd1-0086-4d29-a13d-abc3452a109b"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        544,
+        96
+      ],
+      "id": "085b4811-6dfa-4c35-a6f0-473c3b938eb6",
+      "name": "Waiting",
+      "webhookId": "bc93e515-c3b9-4af8-8495-d57c44b3cbe4"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        -16
+      ],
+      "id": "1963f04f-5425-4a12-8c42-3390765645a8",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Moneycontrol Script": {
+      "main": [
+        [
+          {
+            "node": "Data Cleaning",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Data Cleaning": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Waiting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Update Quarterly & Annual Schedule Dates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting": {
+      "main": [
+        [
+          {
+            "node": "Update Quarterly Schedule Date",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Moneycontrol Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Kolkata",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "914f0898-2b9d-4147-bcd2-5452bb92ed69",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ed04ac20ab46b16ae740f41f6bbaf757dd7fdcfdb0a085bc8d58cbe5beb93d0f"
+  },
+  "id": "uFeCmTOYbD275ibx",
+  "tags": []
+}
